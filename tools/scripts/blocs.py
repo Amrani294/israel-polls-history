@@ -18,7 +18,7 @@ REC_LABELS = {"C": "המליצו על נתניהו", "O": "המליצו על ג�
               "X": "לא נכנסו לכנסת"}
 PRE_LABELS = {"C": "הממשלה היוצאת", "O": "שאר הרשימות"}   # before an election (user decision, 2026)
 BLOC_ORDER = {"coalition": ["C", "O", "X"], "rec": ["C", "O", "N", "X"], "pre": ["C", "O"]}
-KIND = {"2026": "pre", "2022": "coalition", "2021": "coalition", "2020": "coalition", "2019b": "rec",
+KIND = {"2026": "coalition", "2022": "coalition", "2021": "coalition", "2020": "coalition", "2019b": "rec",
         "2019a": "rec", "2015": "coalition", "2013": "coalition", "2009": "coalition"}
 
 
@@ -30,6 +30,7 @@ def labels(key):
 # (Hebrew list name, seats, bloc, note). Seats from the English Wikipedia
 # election articles (results tables, which cite the Central Elections Committee).
 GOV_SRC = {
+    "2026": "https://he.wikipedia.org/wiki/%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_%D7%94%D7%A9%D7%9C%D7%95%D7%A9%D7%99%D7%9D_%D7%95%D7%A9%D7%9E%D7%95%D7%A0%D7%94",
     "2022": "https://en.wikipedia.org/wiki/Thirty-seventh_government_of_Israel",
     "2021": "https://en.wikipedia.org/wiki/Thirty-sixth_government_of_Israel",
     "2020": "https://en.wikipedia.org/wiki/Thirty-fifth_government_of_Israel",
@@ -132,14 +133,17 @@ BLOC_COLS = {
              "UTJ": "C", "YisraelBeiteinu": "O", "RZP-OY": "C", "ReligiousZionist": "C",
              "OtzmaYehudit": "C", "Hadash–Ta'al": "O", "JointList": "O", "Meretz": "X",
              "Ra'am": "O", "Balad": "X"},
-    # 2026, before the election (user decision): the parties of the outgoing 37th government
-    # (Likud, Religious Zionism, Otzma Yehudit, Shas, UTJ; Zehut with Religious Zionism)
-    # against all the other lists.
-    "2026": {"Likud": "C", "RZP": "C", "Zehut": "C", "Otzma": "C", "Shas": "C", "UTJ": "C",
-             "Together": "O", "Blue & White": "O", "Yisrael Beiteinu": "O", "Ra'am": "O",
-             "Joint List": "O", "Hadash–Ta'al": "O", "Balad": "O", "Dems": "O", "Yashar": "O",
-             "Reserv.": "O", "NEP": "O", "Zionist Home": "O", "Unity": "O", "Amcha Yisrael": "O",
-             "Winter party": "O", "Haredi Public": "O"},
+    # 2026: the 38th government (Eisenkot), sworn in 10 Dec 2026 (user decision, 15 Dec 2026:
+    # by its composition at the swearing-in). Coalition: Yashar, Together (split after the
+    # election, 11 of 12 MKs in the government), the Democrats, Yisrael Beiteinu, UTJ.
+    # Ra'am backs it from outside without posts -> opposition (user decision). Lists that did
+    # not enter the Knesset (and Unity, which withdrew) -> X; Zehut with Religious Zionism,
+    # Zionist Home with the Reservists, Winter party = Amcha Yisrael.
+    "2026": {"Yashar": "C", "Together": "C", "Dems": "C", "Yisrael Beiteinu": "C", "UTJ": "C",
+             "Likud": "O", "RZP": "O", "Zehut": "O", "Otzma": "O", "Shas": "O", "Ra'am": "O",
+             "Joint List": "O", "Hadash–Ta'al": "O", "Balad": "O",
+             "Blue & White": "X", "Reserv.": "X", "NEP": "X", "Zionist Home": "X", "Unity": "X",
+             "Amcha Yisrael": "X", "Winter party": "X", "Haredi Public": "X"},
 }
 # Notes shown to the reader for column assignments that needed the majority rule.
 BLOC_COL_NOTES = {
@@ -153,8 +157,10 @@ BLOC_COL_NOTES = {
     "2019a": ["כחול לבן לפני האיחוד: יש עתיד + חוסן-תל\"ם - המליצו על גנץ",
               "הרשימה המשותפת לפני הפירוק (חד\"ש, בל\"ד, רע\"מ) ותע\"ל: שתי הרשימות שנוצרו לא המליצו"],
     "2022": ["הרשימה המשותפת לפני פרישת בל\"ד: לפי הרוב (חד\"ש-תע\"ל) - אופוזיציה"],
-    "2026": ["לפני הבחירות: מפלגות הממשלה ה-37 (הליכוד, הציונות הדתית וזהות, עוצמה יהודית, ש\"ס, יהדות התורה) מול כל שאר הרשימות (החלטתך)",
-             "זהות לפני האיחוד עם הציונות הדתית: עם הממשלה היוצאת (החלטתך)"],
+    "2026": ["חד\"ש-תע\"ל ובל\"ד (רכיבי הרשימה המשותפת לפני האיחוד): לפי הרשימה המשותפת - אופוזיציה",
+             "זהות לפני האיחוד עם הציונות הדתית: לפי הציונות הדתית וזהות - אופוזיציה",
+             "רע\"ם תומכת בממשלה מבחוץ, בלי תפקידים: שויכה לאופוזיציה לפי הרכב הממשלה (החלטתך)",
+             "Unity (פרשה מהמרוץ ב-4.9.2026), כחול לבן, המילואימניקים, עמך ישראל והציבור החרדי: לא נכנסו לכנסת"],
 }
 # merged cells that span columns of different blocs -> bloc by majority rule
 MIXED_CELLS = {

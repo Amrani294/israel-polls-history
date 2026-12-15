@@ -499,13 +499,14 @@ def rec_of(name, seats):
 
 
 def election_2026(key, up, polls, summary, pblocs, positions, person):
-    """2026 after election day: results, the elected, exit polls; no government yet.
+    """2026 after election day: results, the elected, exit polls and the 38th government.
 
-    Same shape as the other elections (upcoming=False), with kind "pre": blocs = the outgoing
-    government against all the other lists (user decision, 30 Oct 2026). Votes per list stay
-    None until the committee's table is read (results_2026.py).
+    Same shape as the other elections (upcoming=False). Blocs = coalition and opposition of the
+    38th government at its swearing-in, 10 Dec 2026 (KIND "coalition"; user decision, 15 Dec
+    2026; before that "pre": the outgoing government against all the other lists). Votes per
+    list stay None until the committee's table is read (results_2026.py).
     """
-    from blocs import BLOC_COLS, labels
+    from blocs import BLOC_COLS, KIND, labels
     import results_2026 as R
     cfg = ELECTIONS[key]
     cands = read_candidates_2026()
@@ -559,7 +560,7 @@ def election_2026(key, up, polls, summary, pblocs, positions, person):
             seats=seats, votes=votes,
             pct=("%.2f%%" % (100.0 * votes / R.TOTALS["valid"])) if votes is not None else None,
             passed=seats > 0,
-            bloc=blocs_.pop(), blocNote="",
+            bloc=blocs_.pop(), blocNote=R.BLOC_NOTE.get(name, ""),
             rec=rec_of(name, seats)[0], recNote=rec_of(name, seats)[1],
             members=members, memberNotes={}, candidates=names,
             heWiki=he_url(up["he_article"]) + "#" + sec.replace(" ", "_"), position=pos,
@@ -575,10 +576,19 @@ def election_2026(key, up, polls, summary, pblocs, positions, person):
             die("2026: recommendation for %s, which has no seats" % nm)
         if R.REC[nm][0] not in S.CANDIDATES:
             die("2026: unknown candidate code %r for %s" % (R.REC[nm][0], nm))
+    kind = KIND[key]
+    if kind == "coalition":
+        # the coalition from the bloc columns must be exactly the government's lists
+        got = sorted(l["name"] for l in lists if l["bloc"] == "C")
+        if got != sorted(R.GOV_COALITION):
+            die("2026: coalition lists %s, government %s" % (got, R.GOV_COALITION))
+        for l in lists:
+            if (l["seats"] == 0) != (l["bloc"] == "X"):
+                die("2026: %s has %d seats and bloc %s" % (l["name"], l["seats"], l["bloc"]))
     lists.sort(key=lambda l: (-l["seats"], -(l["polls"]["overall"] or 0)))
     small = [dict(name=sec, letters=letters, leader=(ppl[0][0] if ppl else ""), votes=None, pct=None)
              for sec, (letters, ppl) in cands.items() if sec not in used_sections and letters]
-    order = ["C", "O"]
+    order = ["C", "O", "X"] if kind == "coalition" else ["C", "O"]
     items = [x for x in pblocs if x["poll"]["election"] == key and x["total"] == 120]
     per_outlet = {}
     for o in OUTLETS:
@@ -599,13 +609,16 @@ def election_2026(key, up, polls, summary, pblocs, positions, person):
         key=key, label=cfg["label"], date=cfg["date"].isoformat(), knesset=up["knesset"],
         windowStart=cfg["start"].isoformat(), upcoming=False, asOf=up["as_of"], lastPoll=last,
         finalAsOf=R.FINAL_AS_OF, votesPending=R.VOTES is None, membersByList=True,
-        kind="pre", blocOrder=order, blocLabels={b: labels(key)[b] for b in order},
-        government=None, outgoing=dict(name=up["outgoing"][0], src=up["outgoing"][1]),
-        info=info, links=R.RESULTS_LINKS + up["links"],
+        kind=kind, blocOrder=order, blocLabels={b: labels(key)[b] for b in order},
+        government=(dict(name=S.GOVERNMENT[key][0], date=S.GOVERNMENT[key][1], pm=S.GOVERNMENT[key][2])
+                    if kind == "coalition" else None),
+        outgoing=dict(name=up["outgoing"][0], src=up["outgoing"][1]),
+        info=info, links=R.RESULTS_LINKS + (R.GOV_LINKS if kind == "coalition" else []) + up["links"],
         heWiki=he_url(up["he_article"]), enWiki=en_url(up["en_article"]),
-        resultsSrc=R.RESULTS_SRC, govSrc=up["outgoing"][1], recSrc=R.REC_SRC, recNote=R.REC_NOTE,
+        resultsSrc=R.RESULTS_SRC, govSrc=R.GOV_SRC if kind == "coalition" else up["outgoing"][1],
+        recSrc=R.REC_SRC, recNote=R.REC_NOTE,
         pollSrc=cfg["source"], tracked=tracked,
-        notes=X.election_notes(key) + NOTES_2026,
+        notes=X.election_notes(key) + NOTES_2026 + ([R.GOV_NOTE] if kind == "coalition" else []),
         lists=lists, small=small,
         blocs=dict(polls=blocs_polls, pollsByOutlet={o: {k: r1(v) for k, v in d.items()}
                                                      for o, d in per_outlet.items()},
@@ -622,7 +635,8 @@ NOTES_2026 = [
     "הן יוגשו לנשיא ב-4.11.2026.",
     "מספר הקולות לכל רשימה יתווסף כשטבלת הוועדה תיקרא; בינתיים מוצגים המושבים וסכומי הקולות שהוועדה הודיעה עליהם.",
     "הנבחרים: המקומות הראשונים בכל רשימה לפי מספר המושבים, לפני השבעת הכנסת; נבדקו מול רשימת 120 הנבחרים שפורסמה.",
-    "גושים: עד שתושבע ממשלה – מפלגות הממשלה ה-37 (הממשלה היוצאת) מול כל שאר הרשימות (החלטתך, 30.10.2026).",
+    "גושים: קואליציה ואופוזיציה לפי הרכב הממשלה ה-38 בהשבעתה (10.12.2026). רע\"ם, שתומכת בממשלה מבחוץ, "
+    "באופוזיציה; רשימה שהתפצלה אחרי הבחירות – לפי רוב חבריה. עד ההשבעה הוצגו כאן מפלגות הממשלה ה-37 מול כל השאר.",
     "מדגמים: הגרסה המאוחרת ביותר באותו לילה של כאן 11, חדשות 12 וחדשות 13 (החלטתך: בלי ערוץ 14 ו-i24NEWS).",
 ]
 
