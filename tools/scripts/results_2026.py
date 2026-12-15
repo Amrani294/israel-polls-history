@@ -14,8 +14,9 @@ Members : the first N candidates of each list in he26_candidates_raw.txt (N = se
           name by name against the list of the 120 elected in data/mk26_raw.txt (Kipa).
 Exit    : the latest version of the night for Kan 11, N12 and N13 (user decision: only the three
           tracked channels, not Channel 14 or i24NEWS).
-Blocs   : no government yet (user decision, 30 Oct 2026): the parties of the outgoing 37th
-          government against all the other lists, as before the election (KIND "pre").
+Blocs   : the 38th government (Eisenkot), sworn in on 10 Dec 2026: coalition and opposition by its
+          composition at the swearing-in (user decision, 15 Dec 2026; until then KIND "pre", the
+          outgoing 37th government against all the other lists). See GOV below.
 """
 
 FINAL_AS_OF = "2026-10-30"      # the night the committee published the final results
@@ -70,6 +71,44 @@ REC = {
 REC_SRC = "https://www.kikar.co.il/political-news/joint-list-recommends-eisenkot-government-formatio"
 REC_NOTE = ("סבב ההתייעצויות בבית הנשיא, 4–5.11.2026: 67 ממליצים על גדי איזנקוט, 46 על בנימין נתניהו, "
             "ו-7 (יהדות התורה) לא המליצו על אף מועמד.")
+
+# ------------------------------------------------------------ the government (38th, Eisenkot)
+# Sworn in on Thursday 10 Dec 2026 (read on 15 Dec 2026). Confidence vote 58-50; 11 abstained
+# (the Joint List) and one was absent (Nir Barkat, Likud).
+#   vote, abstentions, the five coalition MKs who voted against, Ra'am from outside:
+#     https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/
+#     https://www.haaretz.co.il/news/elections/2026-12-10/ty-article/000001a2-619d-dc15-a3fb-fdffcefc0000
+#   Together split: six MKs merged into Yashar (27 MKs), Yesh Atid (5) independent again,
+#   Bennett alone: https://www.israelhayom.co.il/news/politics/article/22000338 ,
+#     https://www.calcalist.co.il/local_news/article/rjxrhymxqx
+#   ministers by party (UTJ: Goldknopf, Porush; Asher as deputy minister with a minister's powers):
+#     https://www.ynet.co.il/news/article/sytgaeugme
+# Coalition at the swearing-in: Yashar 21, Together 12 (11 of them in the government),
+# the Democrats 8, Yisrael Beiteinu 7, UTJ 7 = 55 (a minority government).
+# Ra'am (8) voted for and backs it from outside without posts -> opposition (user decision,
+# 15 Dec 2026). Lists split after the election: by the majority of their MKs (as in every year).
+GOV_SRC = ("https://he.wikipedia.org/wiki/%D7%9E%D7%9E%D7%A9%D7%9C%D7%AA_%D7%99%D7%A9%D7%A8%D7%90%D7%9C_"
+           "%D7%94%D7%A9%D7%9C%D7%95%D7%A9%D7%99%D7%9D_%D7%95%D7%A9%D7%9E%D7%95%D7%A0%D7%94")
+GOV_LINKS = [
+    {"label": "הארץ: הכנסת אישרה את ממשלת איזנקוט, 58 מול 50 (10.12.2026)",
+     "url": "https://www.haaretz.co.il/news/elections/2026-12-10/ty-article/000001a2-619d-dc15-a3fb-fdffcefc0000", "orig": ""},
+    {"label": "ynet: ממשלת איזנקוט יוצאת לדרך – כל השרים (10.12.2026)",
+     "url": "https://www.ynet.co.il/news/article/sytgaeugme", "orig": ""},
+]
+GOV_COALITION = ["ישר!", "ביחד", "הדמוקרטים", "ישראל ביתנו", "יהדות התורה"]
+GOV_NOTE = ("הממשלה ה-38 בראשות גדי איזנקוט הושבעה ב-10.12.2026 כממשלת מיעוט של 55 ח\"כים "
+            "(ישר!, ביחד, הדמוקרטים, ישראל ביתנו, יהדות התורה). הצבעת האמון: 58 בעד, 50 נגד; "
+            "רע\"ם הצביעה בעד ותומכת מבחוץ, הרשימה המשותפת נמנעה.")
+# list -> note shown next to its bloc (who voted against, splits, outside support)
+BLOC_NOTE = {
+    "ביחד": ("הרשימה התפצלה אחרי הבחירות: שישה ח\"כים התמזגו עם סיעת ישר!, יש עתיד (5) חזרה לפעול "
+             "כסיעה עצמאית ונכנסה לממשלה, ונפתלי בנט נשאר לבדו והצביע נגד הממשלה. הרשימה שויכה לפי רוב חבריה."),
+    "יהדות התורה": "ח\"כים מאיר פרוש ואליקים שטארק הצביעו נגד הממשלה; הרשימה שויכה לפי רוב חבריה.",
+    "ישראל ביתנו": "ח\"כ שרון שרעבי הצביע נגד הממשלה.",
+    "ישר!": "ח\"כ אליסף פרץ הצביע נגד הממשלה.",
+    "רע\"ם": "הצביעה בעד הממשלה ותומכת בה מבחוץ, בלי תפקידים; לכן באופוזיציה, לפי הרכב הממשלה.",
+    "הרשימה המשותפת": "נמנעה בהצבעת האמון.",
+}
 
 # Elected list: spelling differences between Kipa and the he-wiki candidate names
 # (normalised: no spaces, quotes, apostrophes or hyphens). (list, place) -> reason.
@@ -128,6 +167,9 @@ EXIT_SRC_EXTRA = {"12": [S12_WALLA, S12_MAARIV], "13": [S_IH], "11": [S_IH]}
 
 def self_check(tracked):
     assert sum(SEATS.values()) == 120, sum(SEATS.values())
+    assert all(SEATS.get(n, 0) > 0 for n in GOV_COALITION), GOV_COALITION
+    assert sum(SEATS[n] for n in GOV_COALITION) == 55, sum(SEATS[n] for n in GOV_COALITION)
+    assert all(n in SEATS for n in BLOC_NOTE), set(BLOC_NOTE) - set(SEATS)
     assert sorted(SEATS) == sorted(tracked), set(SEATS) ^ set(tracked)
     for e in EXIT:
         assert sum(e["seats"].values()) == 120, (e["channel"], sum(e["seats"].values()))
