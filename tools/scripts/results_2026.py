@@ -78,9 +78,11 @@ REC_NOTE = ("סבב ההתייעצויות בבית הנשיא, 4–5.11.2026: 6
 #   vote, abstentions, the five coalition MKs who voted against, Ra'am from outside:
 #     https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/
 #     https://www.haaretz.co.il/news/elections/2026-12-10/ty-article/000001a2-619d-dc15-a3fb-fdffcefc0000
-#   Together split: six MKs merged into Yashar (27 MKs), Yesh Atid (5) independent again,
-#   Bennett alone: https://www.israelhayom.co.il/news/politics/article/22000338 ,
-#     https://www.calcalist.co.il/local_news/article/rjxrhymxqx
+#   Together split (announced, not yet formal): six MKs announced they intend to merge into
+#   Yashar, Yesh Atid (5) back as an independent faction, Bennett alone; as of 15 Dec 2026 the
+#   split request had not yet been submitted to the Knesset committee (he-wiki, Knesset 26):
+#     https://he.wikipedia.org/wiki/%D7%94%D7%9B%D7%A0%D7%A1%D7%AA_%D7%94%D7%A2%D7%A9%D7%A8%D7%99%D7%9D_%D7%95%D7%A9%D7%A9
+#     https://www.ynet.co.il/news/article/rjvswzfg7x (two stages, both need the committee)
 #   ministers by party (UTJ: Goldknopf, Porush; Asher as deputy minister with a minister's powers):
 #     https://www.ynet.co.il/news/article/sytgaeugme
 # Coalition at the swearing-in: Yashar 21, Together 12 (11 of them in the government),
@@ -101,8 +103,9 @@ GOV_NOTE = ("הממשלה ה-38 בראשות גדי איזנקוט הושבעה 
             "רע\"ם הצביעה בעד ותומכת מבחוץ, הרשימה המשותפת נמנעה.")
 # list -> note shown next to its bloc (who voted against, splits, outside support)
 BLOC_NOTE = {
-    "ביחד": ("הרשימה התפצלה אחרי הבחירות: שישה ח\"כים התמזגו עם סיעת ישר!, יש עתיד (5) חזרה לפעול "
-             "כסיעה עצמאית ונכנסה לממשלה, ונפתלי בנט נשאר לבדו והצביע נגד הממשלה. הרשימה שויכה לפי רוב חבריה."),
+    "ביחד": ("הסיעה הודיעה על פיצול אחרי הבחירות: יש עתיד (5 ח\"כים) חוזרת לסיעה עצמאית ונכנסה לממשלה, "
+             "שישה ח\"כים הודיעו על כוונה להתמזג עם ישר! ונכנסו לממשלה, ונפתלי בנט נשאר לבדו והצביע נגד הממשלה. "
+             "נכון ל-15.12.2026 בקשת הפיצול עוד לא הוגשה לוועדת הכנסת. הרשימה שויכה לפי רוב חבריה (11 מתוך 12)."),
     "יהדות התורה": "ח\"כים מאיר פרוש ואליקים שטארק הצביעו נגד הממשלה; הרשימה שויכה לפי רוב חבריה.",
     "ישראל ביתנו": "ח\"כ שרון שרעבי הצביע נגד הממשלה.",
     "ישר!": "ח\"כ אליסף פרץ הצביע נגד הממשלה.",
